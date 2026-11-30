@@ -1,84 +1,131 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Prépa 10 km">
+<meta name="theme-color" content="#f6f7f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131815" media="(prefers-color-scheme: dark)">
 <title>Prépa 10 km Valentine</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
 <style>
-/* Layout : une colonne, barre d'onglets collée en bas comme une appli native */
+/* Layout : une colonne lisible au pouce, barre d'onglets fixe en bas */
 :root{
-  --bg:#f6f7f4; --surface:#ffffff; --line:#dfe2db; --fg:#1d2420; --muted:#656f67;
-  --accent:#c94f1a; --accent-soft:#fbeade; --ok:#2f7d4f; --warn:#b06a00;
+  --bg:#f6f7f4; --surface:#ffffff; --sunken:#eef0ea; --line:#dde1d8; --fg:#1b221e; --muted:#5d675f;
+  --accent:#c04a16; --accent-soft:#fbe8dd; --ok:#2f7d4f; --warn:#a85f00;
   --font-display:'Space Grotesk','Helvetica Neue',Arial,sans-serif;
   --font-body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
   color-scheme:light;
+  padding-top:env(safe-area-inset-top,0px);
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#131815; --surface:#1c221e; --line:#2e3631; --fg:#e8ece8; --muted:#9aa49c;
-  --accent:#f0773f; --accent-soft:#2d1d14; --ok:#6fbf8e; --warn:#d99a3c; color-scheme:dark;
+  --bg:#131815; --surface:#1d231f; --sunken:#171d19; --line:#313a34; --fg:#e9ede9; --muted:#9ba59d;
+  --accent:#f2814c; --accent-soft:#2e1e15; --ok:#6fbf8e; --warn:#dca051; color-scheme:dark;
 }}
 :root[data-theme="dark"]{
-  --bg:#131815; --surface:#1c221e; --line:#2e3631; --fg:#e8ece8; --muted:#9aa49c;
-  --accent:#f0773f; --accent-soft:#2d1d14; --ok:#6fbf8e; --warn:#d99a3c; color-scheme:dark;
+  --bg:#131815; --surface:#1d231f; --sunken:#171d19; --line:#313a34; --fg:#e9ede9; --muted:#9ba59d;
+  --accent:#f2814c; --accent-soft:#2e1e15; --ok:#6fbf8e; --warn:#dca051; color-scheme:dark;
 }
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--fg);font-family:var(--font-body);line-height:1.5;
-  padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
-.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
-  padding-block:0 24px;max-width:640px;margin:0 auto}
-header.top{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);z-index:9}
-.top-in{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
-  padding-block:12px;max-width:640px;margin:0 auto;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-h1{font-family:var(--font-display);font-size:1.05rem;margin:0;letter-spacing:-.01em}
-.jx{margin-left:auto;font-size:.78rem;color:var(--accent);font-weight:600;font-variant-numeric:tabular-nums}
-h2{font-family:var(--font-display);font-size:1.15rem;margin:22px 0 10px;text-wrap:balance;letter-spacing:-.01em}
-h3{font-family:var(--font-display);font-size:.95rem;margin:0 0 4px}
-p{margin:0 0 10px}
-.lead{color:var(--muted);font-size:.9rem}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);
+  font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;
+  padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+img{max-width:100%}
+[hidden]{display:none!important}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:12;background:var(--surface)}
+
+.wrap{max-width:560px;margin:0 auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:4px 28px}
+header.top{background:var(--surface);border-bottom:1px solid var(--line);
+  position:sticky;top:env(safe-area-inset-top,0px);z-index:11}
+.top-in{max-width:560px;margin:0 auto;display:flex;align-items:baseline;gap:12px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px}
+h1{font-family:var(--font-display);font-size:1.15rem;margin:0;letter-spacing:-.015em}
+.jx{margin-left:auto;font-size:.9rem;color:var(--accent);font-weight:600;font-variant-numeric:tabular-nums}
+
+h2{font-family:var(--font-display);font-size:1.3rem;margin:26px 0 4px;text-wrap:balance;letter-spacing:-.015em}
+h3{font-family:var(--font-display);font-size:1.02rem;margin:0 0 2px}
+p{margin:0 0 12px}
+.lead{color:var(--muted);font-size:.95rem;margin:0 0 14px}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
 .card.done{border-color:var(--ok)}
 .card.today{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
-.row{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
-.day{font-family:var(--font-display);font-weight:600;font-size:.95rem}
-.tag{font-size:.68rem;text-transform:uppercase;letter-spacing:.07em;font-weight:600;
-  padding:3px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.day{font-family:var(--font-display);font-weight:600;font-size:1.08rem}
+.tag{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;font-weight:600;
+  padding:4px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
 .tag.renfo{background:transparent;border:1px solid var(--line);color:var(--muted)}
 .tag.course{background:var(--accent);color:#fff}
-.meta{color:var(--muted);font-size:.82rem;font-variant-numeric:tabular-nums;margin-top:6px}
-.detail{font-size:.9rem;margin-top:8px}
-.weekhead{display:flex;align-items:baseline;gap:10px;margin:24px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line)}
-.weekhead .n{font-family:var(--font-display);font-weight:700;font-size:1rem}
-.weekhead .v{margin-left:auto;font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
-.pic{color:var(--accent);font-weight:600;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em}
-button,.btn{font:inherit;font-size:.86rem;font-weight:500;border-radius:9px;border:1px solid var(--line);
-  background:var(--surface);color:var(--fg);padding:9px 14px;cursor:pointer;text-decoration:none;display:inline-block}
-button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.btn-main{background:var(--accent);border-color:var(--accent);color:#fff}
-.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-form{margin-top:12px;display:grid;gap:10px}
-label{font-size:.8rem;color:var(--muted);display:block;margin-bottom:3px}
-input,select,textarea{font:inherit;font-size:.9rem;width:100%;padding:9px 10px;border:1px solid var(--line);
-  border-radius:9px;background:var(--bg);color:var(--fg)}
-textarea{min-height:64px;resize:vertical}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media (max-width:400px){.grid2{grid-template-columns:1fr}}
-.fb{background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:10px;font-size:.84rem;
-  white-space:pre-wrap;margin-top:10px;font-variant-numeric:tabular-nums}
-nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:11;background:var(--surface);border-top:1px solid var(--line);
+.tag.ok{background:transparent;border:1px solid var(--ok);color:var(--ok);margin-left:auto}
+.tag.moved{background:transparent;border:1px dashed var(--line);color:var(--muted);text-transform:none;letter-spacing:0;font-size:.76rem}
+.meta{color:var(--muted);font-size:.93rem;font-variant-numeric:tabular-nums;margin-top:8px}
+.detail{font-size:1rem;margin-top:10px}
+
+.attendu{margin-top:12px;background:var(--sunken);border-radius:11px;padding:12px 13px}
+.attendu .h{font-size:.74rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
+.attendu .n{font-family:var(--font-display);font-size:1.05rem;font-weight:600;margin:3px 0 4px;color:var(--accent)}
+.attendu .w{font-size:.95rem;color:var(--fg)}
+
+.verdict{margin-top:12px;border-left:3px solid var(--line);padding:4px 0 4px 12px;font-size:.95rem}
+.verdict.dur{border-color:var(--warn)}
+.verdict.ok{border-color:var(--ok)}
+
+.weekhead{display:flex;align-items:baseline;gap:10px;margin:28px 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.weekhead .n{font-family:var(--font-display);font-weight:700;font-size:1.1rem}
+.weekhead .v{margin-left:auto;font-size:.88rem;color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
+.pic{color:var(--accent);font-weight:600;font-size:.74rem;text-transform:uppercase;letter-spacing:.07em}
+
+button,.btn{font:inherit;font-size:.97rem;font-weight:500;border-radius:11px;border:1px solid var(--line);
+  background:var(--surface);color:var(--fg);padding:12px 16px;min-height:46px;cursor:pointer;
+  text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:2px solid var(--accent);outline-offset:2px}
+.btn-main{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.acts{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+
+form{margin-top:14px;display:grid;gap:13px}
+label{font-size:.88rem;color:var(--muted);display:block;margin-bottom:5px}
+input,select,textarea{font:inherit;font-size:1rem;width:100%;padding:12px 12px;border:1px solid var(--line);
+  border-radius:11px;background:var(--bg);color:var(--fg);min-height:46px}
+textarea{min-height:76px;resize:vertical}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+@media (max-width:380px){.grid2{grid-template-columns:1fr}}
+.hint{font-size:.85rem;color:var(--muted);margin-top:-6px}
+
+.fb{background:var(--sunken);border:1px solid var(--line);border-radius:11px;padding:13px;font-size:.95rem;
+  white-space:pre-wrap;margin-top:13px;font-variant-numeric:tabular-nums}
+
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:12;background:var(--surface);border-top:1px solid var(--line);
   padding-bottom:env(safe-area-inset-bottom,0px);
   padding-left:max(0px,env(safe-area-inset-left,0px));padding-right:max(0px,env(safe-area-inset-right,0px))}
-.tabs-in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
-.tabs button{border:0;border-radius:0;background:none;padding:12px 4px;font-size:.74rem;color:var(--muted);font-weight:500}
-.tabs button[aria-current="true"]{color:var(--accent);font-weight:600;box-shadow:inset 0 2px 0 var(--accent)}
-.ex{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.tabs-in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.tabs button{border:0;border-radius:0;background:none;padding:14px 4px;font-size:.84rem;color:var(--muted);
+  font-weight:500;min-height:56px}
+.tabs button[aria-current="true"]{color:var(--accent);font-weight:600;box-shadow:inset 0 2.5px 0 var(--accent)}
+
+.ex{display:flex;gap:13px;padding:13px 0;border-bottom:1px solid var(--line)}
 .ex:last-child{border-bottom:0}
-.ex .num{font-family:var(--font-display);font-weight:700;color:var(--accent);min-width:1.2em}
+.ex .num{font-family:var(--font-display);font-weight:700;color:var(--accent);min-width:1.3em;font-size:1.05rem}
 .ex .t{min-width:0}
-.ex .s{color:var(--muted);font-size:.82rem;font-variant-numeric:tabular-nums}
-.alert{border-left:3px solid var(--warn);background:var(--surface);border-radius:0 9px 9px 0;padding:10px 12px;font-size:.86rem;margin-bottom:10px}
-dl.rep{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:.9rem}
+.ex .s{color:var(--muted);font-size:.93rem;font-variant-numeric:tabular-nums}
+.alert{border-left:4px solid var(--warn);background:var(--surface);border-radius:0 11px 11px 0;
+  padding:13px 15px;font-size:.97rem;margin-bottom:14px}
+dl.rep{display:grid;grid-template-columns:auto 1fr;gap:9px 16px;margin:0;font-size:1rem}
 dl.rep dt{color:var(--muted)}
 dl.rep dd{margin:0;font-variant-numeric:tabular-nums}
-.empty{color:var(--muted);font-size:.9rem;padding:20px 0}
+@media (prefers-reduced-motion:no-preference){.card{transition:border-color .15s ease}}
 </style>
+</head>
+<body>
 
 <header class="top">
   <div class="top-in">
@@ -102,122 +149,170 @@ dl.rep dd{margin:0;font-variant-numeric:tabular-nums}
 var KEY='valentine-10km-2027';
 var RACE='2027-01-23';
 
+/* Ce que chaque type de séance doit faire ressentir : le repère pour savoir
+   si une séance difficile était censée l'être. */
+var DIFF={
+ 'EF':{n:'3 à 4 sur 10',w:"Facile, vraiment. Tu dois pouvoir tenir une conversation entière. Si tu es essoufflée, tu cours trop vite : ralentis sans culpabiliser, c'est le but de la séance."},
+ 'Longue':{n:'5 sur 10',w:"Confortable mais long. La fatigue vient de la durée, pas de l'allure. C'est normal que les vingt dernières minutes tirent dans les jambes."},
+ 'Renfo':{n:'effort musculaire',w:"Ça doit brûler dans les cuisses sur les dernières répétitions de chaque exercice. En revanche aucune douleur dans l'articulation : si le genou pique, tu passes à l'exercice suivant."},
+ 'Seuil':{n:'7 sur 10',w:"Dur, et c'est voulu. Pendant les blocs tu parles par mots, pas par phrases. Tu dois finir le dernier bloc en ayant tout donné. Si tu n'as pas tenu les trois, note-le."},
+ 'Côtes':{n:'8 sur 10 en montée',w:"Très dur sur chaque montée, mais tu récupères complètement en redescendant en marchant. Souffle court en haut : normal. Jambes lourdes le lendemain : normal aussi."},
+ 'Allure':{n:'6 à 7 sur 10',w:"Soutenu et régulier. C'est l'allure que tu veux tenir une heure le jour J : inconfortable, mais jamais en souffrance."},
+ 'Activation':{n:'4 sur 10',w:"Facile et court. Le but est de réveiller les jambes, pas de les fatiguer. Tu dois finir frustrée d'en avoir fait si peu : c'est le signe que c'est réussi."},
+ 'Course':{n:'9 sur 10',w:"Le jour J. Tu donnes ce que tu as, en gardant la tête froide sur le premier kilomètre et dans les descentes."}
+};
+
 var WEEKS=[
  {n:1,label:'1er - 6 décembre',vol:'16 km',s:[
-  {id:'w1a',d:'2026-12-01',day:'Mardi 1 déc',type:'EF',dist:'6 km',dur:'40 min',allure:"6'50-7'00/km",
+  {id:'w1a',d:'2026-12-01',type:'EF',dist:'6 km',dur:'40 min',allure:"6'50-7'00/km",
    detail:"Footing tranquille sur le plat. Tu dois pouvoir tenir une conversation tout du long. On repart doucement, le but c'est de reprendre le rythme sans brusquer le genou."},
-  {id:'w1b',d:'2026-12-03',day:'Jeudi 3 déc',type:'Renfo',dist:'',dur:'30 min',allure:'',renfo:true,
+  {id:'w1b',d:'2026-12-03',type:'Renfo',dur:'30 min',
    detail:"Séance de renforcement complète, sans course. Voir l'onglet Renfo pour le détail des 6 exercices."},
-  {id:'w1c',d:'2026-12-06',day:'Dimanche 6 déc',type:'Longue',dist:'10 km',dur:'1h10',allure:"6'50-7'05/km",
+  {id:'w1c',d:'2026-12-06',type:'Longue',dist:'10 km',dur:'1h10',allure:"6'50-7'05/km",
    detail:"Sortie longue sur le plat ou avec très peu de dénivelé. Allure facile du début à la fin."}]},
  {n:2,label:'7 - 13 décembre',vol:'18 km',s:[
-  {id:'w2a',d:'2026-12-08',day:'Mardi 8 déc',type:'EF',dist:'7 km',dur:'45 min',allure:"6'45-6'55/km",
+  {id:'w2a',d:'2026-12-08',type:'EF',dist:'7 km',dur:'45 min',allure:"6'45-6'55/km",
    detail:"Footing plat, puis 10 min de renfo à la fin (exercices 1, 3 et 5)."},
-  {id:'w2b',d:'2026-12-10',day:'Jeudi 10 déc',type:'Renfo',dist:'',dur:'30 min',allure:'',renfo:true,
+  {id:'w2b',d:'2026-12-10',type:'Renfo',dur:'30 min',
    detail:"Séance de renforcement complète, sans course."},
-  {id:'w2c',d:'2026-12-13',day:'Dimanche 13 déc',type:'Longue',dist:'11 km',dur:'1h15',allure:"6'50-7'05/km",
+  {id:'w2c',d:'2026-12-13',type:'Longue',dist:'11 km',dur:'1h15',allure:"6'50-7'05/km",
    detail:"Sortie longue. Tu peux commencer à mettre un peu de dénivelé léger si le terrain s'y prête."}]},
  {n:3,label:'14 - 20 décembre',vol:'20 km',s:[
-  {id:'w3a',d:'2026-12-15',day:'Mardi 15 déc',type:'EF',dist:'8 km',dur:'50 min',allure:"6'45-6'55/km",
+  {id:'w3a',d:'2026-12-15',type:'EF',dist:'8 km',dur:'50 min',allure:"6'45-6'55/km",
    detail:"Footing plat, et sur la fin 4 accélérations d'1 min à allure soutenue, avec 2 min de footing entre chaque. Puis 10 min de renfo."},
-  {id:'w3b',d:'2026-12-17',day:'Jeudi 17 déc',type:'Renfo',dist:'',dur:'30 min',allure:'',renfo:true,
+  {id:'w3b',d:'2026-12-17',type:'Renfo',dur:'30 min',
    detail:"Séance de renforcement complète, sans course."},
-  {id:'w3c',d:'2026-12-20',day:'Dimanche 20 déc',type:'Longue',dist:'12 km',dur:'1h20',allure:"6'50-7'05/km",
+  {id:'w3c',d:'2026-12-20',type:'Longue',dist:'12 km',dur:'1h20',allure:"6'50-7'05/km",
    detail:"Premier vrai dénivelé : 100 à 150 m. Dans les descentes, petits pas et pas de freinage sur le talon."}]},
  {n:4,label:'21 - 27 décembre',vol:'23 km',s:[
-  {id:'w4a',d:'2026-12-22',day:'Mardi 22 déc',type:'EF',dist:'6 km',dur:'45 min',allure:"6'45-6'55/km",
+  {id:'w4a',d:'2026-12-22',type:'EF',dist:'6 km',dur:'45 min',allure:"6'45-6'55/km",
    detail:"Footing plat + 10 min de renfo."},
-  {id:'w4b',d:'2026-12-23',day:'Mercredi 23 déc',type:'Seuil',dist:'7 km',dur:'50 min',allure:"6'00/km sur les blocs",
+  {id:'w4b',d:'2026-12-23',type:'Seuil',dist:'7 km',dur:'50 min',allure:"6'00/km sur les blocs",
    detail:"Avancée au mercredi à cause du réveillon. Échauffement 15 min, puis 2 blocs de 8 min à 6'00/km avec 3 min de footing entre les deux, puis 10 min de retour au calme."},
-  {id:'w4c',d:'2026-12-27',day:'Dimanche 27 déc',type:'Longue',dist:'10 km',dur:'1h10',allure:"6'50-7'05/km",
+  {id:'w4c',d:'2026-12-27',type:'Longue',dist:'10 km',dur:'1h10',allure:"6'50-7'05/km",
    detail:"Sortie longue avec 150 m de dénivelé. Semaine de fêtes, on garde ça tranquille."}]},
  {n:5,label:'28 déc - 3 janvier',vol:'25 km',s:[
-  {id:'w5a',d:'2026-12-29',day:'Mardi 29 déc',type:'EF',dist:'7 km',dur:'50 min',allure:"6'45-6'55/km",
+  {id:'w5a',d:'2026-12-29',type:'EF',dist:'7 km',dur:'50 min',allure:"6'45-6'55/km",
    detail:"Footing plat + 10 min de renfo."},
-  {id:'w5b',d:'2026-12-31',day:'Jeudi 31 déc',type:'Côtes',dist:'7 km',dur:'50 min',allure:'effort en montée',
+  {id:'w5b',d:'2026-12-31',type:'Côtes',dist:'7 km',dur:'50 min',allure:"effort en montée",
    detail:"Échauffement 15 min, puis 6 montées de 45 secondes en côte, en redescendant en marchant pour récupérer, puis 10 min de retour au calme. C'est la séance qui prépare les 250 m de dénivelé du jour J."},
-  {id:'w5c',d:'2027-01-03',day:'Dimanche 3 janv',type:'Longue',dist:'11 km',dur:'1h15',allure:"6'50-7'05/km",
+  {id:'w5c',d:'2027-01-03',type:'Longue',dist:'11 km',dur:'1h15',allure:"6'50-7'05/km",
    detail:"Sortie longue avec 200 m de dénivelé."}]},
  {n:6,label:'4 - 10 janvier',vol:'27 km',pic:true,s:[
-  {id:'w6a',d:'2027-01-05',day:'Mardi 5 janv',type:'EF',dist:'7 km',dur:'50 min',allure:"6'45-6'55/km",
+  {id:'w6a',d:'2027-01-05',type:'EF',dist:'7 km',dur:'50 min',allure:"6'45-6'55/km",
    detail:"Footing plat + 10 min de renfo."},
-  {id:'w6b',d:'2027-01-07',day:'Jeudi 7 janv',type:'Seuil',dist:'9 km',dur:'1h00',allure:"6'00/km sur les blocs",
+  {id:'w6b',d:'2027-01-07',type:'Seuil',dist:'9 km',dur:'1h00',allure:"6'00/km sur les blocs",
    detail:"Échauffement 15 min, puis 3 blocs de 8 min à 6'00/km avec 2 min 30 de footing entre chaque, puis 10 min de retour au calme. La plus grosse séance de qualité du plan."},
-  {id:'w6c',d:'2027-01-10',day:'Dimanche 10 janv',type:'Longue',dist:'11 km',dur:'1h15',allure:"6'50-7'05/km",
+  {id:'w6c',d:'2027-01-10',type:'Longue',dist:'11 km',dur:'1h15',allure:"6'50-7'05/km",
    detail:"250 m de dénivelé : c'est le profil de la course. Si tu peux, choisis un parcours qui ressemble à celui du 23."}]},
  {n:7,label:'11 - 17 janvier',vol:'22 km',s:[
-  {id:'w7a',d:'2027-01-12',day:'Mardi 12 janv',type:'EF',dist:'6 km',dur:'45 min',allure:"6'45-6'55/km",
+  {id:'w7a',d:'2027-01-12',type:'EF',dist:'6 km',dur:'45 min',allure:"6'45-6'55/km",
    detail:"Footing plat + renfo allégé (exercices 1, 3 et 5 seulement)."},
-  {id:'w7b',d:'2027-01-14',day:'Jeudi 14 janv',type:'Allure',dist:'8 km',dur:'55 min',allure:"5'50-6'00/km sur les blocs",
+  {id:'w7b',d:'2027-01-14',type:'Allure',dist:'8 km',dur:'55 min',allure:"5'50-6'00/km sur les blocs",
    detail:"Échauffement 15 min, puis 2 blocs de 10 min à l'allure que tu veux tenir le jour de la course, avec 3 min de footing entre les deux, puis 10 min de retour au calme."},
-  {id:'w7c',d:'2027-01-17',day:'Dimanche 17 janv',type:'Longue',dist:'8 km',dur:'55 min',allure:"6'50-7'05/km",
+  {id:'w7c',d:'2027-01-17',type:'Longue',dist:'8 km',dur:'55 min',allure:"6'50-7'05/km",
    detail:"Sortie allégée, dénivelé modéré. On commence à lever le pied."}]},
  {n:8,label:'18 - 23 janvier',vol:'affûtage',s:[
-  {id:'w8a',d:'2027-01-19',day:'Mardi 19 janv',type:'EF',dist:'5 km',dur:'35 min',allure:"6'50-7'00/km",
+  {id:'w8a',d:'2027-01-19',type:'EF',dist:'5 km',dur:'35 min',allure:"6'50-7'00/km",
    detail:"Footing court et facile, sur le plat. Pas de renfo cette semaine, les jambes se reposent."},
-  {id:'w8b',d:'2027-01-21',day:'Jeudi 21 janv',type:'Activation',dist:'4 km',dur:'25 min',allure:"5'50-6'00/km sur les rappels",
+  {id:'w8b',d:'2027-01-21',type:'Activation',dist:'4 km',dur:'25 min',allure:"5'50-6'00/km sur les rappels",
    detail:"15 min de footing, puis 3 accélérations d'1 min à allure course avec 2 min de footing entre chaque. Juste de quoi réveiller les jambes."},
-  {id:'w8c',d:'2027-01-23',day:'Samedi 23 janvier',type:'Course',dist:'10 km',dur:'250 m D+',allure:"5'50-6'00/km sur le plat",course:true,
+  {id:'w8c',d:'2027-01-23',type:'Course',dist:'10 km',dur:'250 m D+',allure:"5'50-6'00/km sur le plat",course:true,
    detail:"Départ contrôlé, tu te laisses dépasser sur le premier kilomètre. Dans les montées tu gardes ta régularité quitte à marcher les passages très raides. Dans les descentes : petits pas, pas de freinage talon, c'est là que le genou prend."}]}
 ];
 
 var EXOS=[
- {t:"Squats excentriques",s:"4 x 10 — descente en 4 secondes, remontée normale",w:"C'est l'exercice le plus important pour le tendon rotulien."},
+ {t:"Squats excentriques",s:"4 x 10 — descente en 4 secondes, remontée normale",w:"L'exercice le plus important pour le tendon rotulien."},
  {t:"Fentes avant contrôlées",s:"3 x 8 par jambe",w:"Genou qui ne dépasse pas la pointe du pied, descente lente."},
  {t:"Chaise contre le mur",s:"3 x 40 secondes",w:"Cuisses à 90 degrés, dos bien plaqué."},
  {t:"Montées de marche",s:"3 x 10 par jambe",w:"Monter normalement, redescendre en freinant. C'est la descente qui travaille."},
- {t:"Relevés de pointes",s:"3 x 15",w:"Pour le tibia. Debout, on monte sur la pointe des pieds et on redescend lentement."},
+ {t:"Relevés de pointes",s:"3 x 15",w:"Pour le tibia. Debout, monter sur la pointe des pieds et redescendre lentement."},
  {t:"Gainage ventral et latéral",s:"3 x 30 secondes de chaque",w:"Bassin stable, pas de creux dans le dos."}
 ];
 
-var S={tab:'jour',open:null,share:null};
-var logs={};
-try{var raw=localStorage.getItem(KEY);if(raw)logs=JSON.parse(raw)||{}}catch(e){logs={}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(logs))}catch(e){}}
+var JOURS=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+var MOIS=['janv.','févr.','mars','avril','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+
+var S={tab:'jour',open:null,share:null,move:null};
+var db={logs:{},moved:{}};
+try{
+ var raw=JSON.parse(localStorage.getItem(KEY)||'{}');
+ if(raw&&(raw.logs||raw.moved)){db.logs=raw.logs||{};db.moved=raw.moved||{}}
+ else if(raw&&typeof raw==='object'){db.logs=raw}
+}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}}
 
 function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){
  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function today(){var n=new Date();return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0')}
 function days(a,b){return Math.round((new Date(b+'T00:00:00')-new Date(a+'T00:00:00'))/86400000)}
-function all(){var r=[];WEEKS.forEach(function(w){w.s.forEach(function(x){r.push({w:w,x:x})})});return r}
+function fmt(iso){var dt=new Date(iso+'T12:00:00');return JOURS[dt.getDay()]+' '+dt.getDate()+' '+MOIS[dt.getMonth()]}
+function dateOf(x){return db.moved[x.id]||x.d}
+function all(){var r=[];WEEKS.forEach(function(w){w.s.forEach(function(x){r.push({w:w,x:x})})});
+ return r.sort(function(a,b){return dateOf(a.x)<dateOf(b.x)?-1:dateOf(a.x)>dateOf(b.x)?1:0})}
+function expected(x){var D=DIFF[x.type];if(!D)return null;var m=D.n.match(/\d+/);return m?parseInt(m[0],10):null}
 
 function head(){
  var n=days(today(),RACE);
- document.getElementById('jx').textContent = n>1 ? ('J-'+n) : n===1 ? 'Demain' : n===0 ? "C'est aujourd'hui" : 'Course passée';
+ document.getElementById('jx').textContent = n>1?('J-'+n):n===1?'Demain':n===0?"Aujourd'hui":'Terminé';
 }
 
-function card(w,x,opts){
- opts=opts||{};
- var L=logs[x.id], done=!!L, t=today();
- var cls='card'+(done?' done':'')+(!done&&x.d===t?' today':'');
- var tag='<span class="tag'+(x.course?' course':x.renfo?' renfo':'')+'">'+esc(x.type)+'</span>';
- var h='<div class="'+cls+'"><div class="row"><span class="day">'+esc(x.day)+'</span>'+tag+
-   (done?'<span class="tag renfo" style="margin-left:auto">fait</span>':'')+'</div>';
- var bits=[];
- if(x.dist)bits.push(x.dist);
- if(x.dur)bits.push(x.dur);
- if(x.allure)bits.push(x.allure);
+function verdict(x){
+ var L=db.logs[x.id];if(!L||!L.eff)return '';
+ var e=expected(x),got=parseInt(L.eff,10);
+ if(!e||isNaN(got))return '';
+ if(got>=e+3)return '<div class="verdict dur">Nettement plus dur que ce que la séance demandait. '+
+  "Une fois, ça arrive : sommeil, froid, fin de journée. Si ça se reproduit sur une deuxième séance du même type, c'est un signe de fatigue et il faut alléger.</div>";
+ if(got<=e-3)return '<div class="verdict ok">Plus facile que prévu. Bon signe, mais ne va pas plus vite pour autant : '+
+  "l'allure prévue fait son travail même quand elle semble lente.</div>";
+ return '<div class="verdict ok">Conforme à ce que la séance demandait.</div>';
+}
+
+function card(w,x){
+ var L=db.logs[x.id],done=!!L,t=today(),dt=dateOf(x),mv=!!db.moved[x.id];
+ var cls='card'+(done?' done':'')+(!done&&dt===t?' today':'');
+ var h='<div class="'+cls+'"><div class="row"><span class="day">'+esc(fmt(dt))+'</span>'+
+   '<span class="tag'+(x.course?' course':x.type==='Renfo'?' renfo':'')+'">'+esc(x.type)+'</span>'+
+   (done?'<span class="tag ok">fait</span>':'')+'</div>';
+ if(mv)h+='<div class="row" style="margin-top:7px"><span class="tag moved">déplacée — prévue '+esc(fmt(x.d))+'</span></div>';
+ var bits=[];if(x.dist)bits.push(x.dist);if(x.dur)bits.push(x.dur);if(x.allure)bits.push(x.allure);
  if(bits.length)h+='<div class="meta">'+esc(bits.join('  ·  '))+'</div>';
  h+='<div class="detail">'+esc(x.detail)+'</div>';
- if(x.course)return h+'</div>';
 
- if(S.open===x.id){
+ var D=DIFF[x.type];
+ if(D)h+='<div class="attendu"><div class="h">Difficulté attendue</div><div class="n">'+esc(D.n)+'</div>'+
+  '<div class="w">'+esc(D.w)+'</div></div>';
+
+ if(x.course)return h+'</div>';
+ if(done)h+=verdict(x);
+
+ if(S.move===x.id){
+  h+='<form data-move="'+x.id+'"><div><label for="m-'+x.id+'">Nouvelle date</label>'+
+   '<input id="m-'+x.id+'" name="nd" type="date" value="'+esc(dt)+'"></div>'+
+   '<div class="hint">Décale la séance sans la supprimer. Le reste du programme ne bouge pas.</div>'+
+   '<div class="acts"><button class="btn-main" type="submit">Décaler</button>'+
+   (mv?'<button type="button" data-act="unmove" data-id="'+x.id+'">Remettre au jour prévu</button>':'')+
+   '<button type="button" data-act="cancel">Annuler</button></div></form>';
+ }else if(S.open===x.id){
   h+='<form data-form="'+x.id+'">'+
    '<div class="grid2">'+
    '<div><label for="d-'+x.id+'">Durée (min)</label><input id="d-'+x.id+'" name="dur" type="number" inputmode="numeric" value="'+esc(L&&L.dur||'')+'"></div>'+
    '<div><label for="k-'+x.id+'">Distance (km)</label><input id="k-'+x.id+'" name="km" type="text" inputmode="decimal" value="'+esc(L&&L.km||'')+'"></div>'+
    '</div><div class="grid2">'+
-   '<div><label for="e-'+x.id+'">Effort sur 10</label><input id="e-'+x.id+'" name="eff" type="number" inputmode="numeric" min="1" max="10" value="'+esc(L&&L.eff||'')+'"></div>'+
+   '<div><label for="c-'+x.id+'">FC moyenne</label><input id="c-'+x.id+'" name="fc" type="number" inputmode="numeric" value="'+esc(L&&L.fc||'')+'"></div>'+
+   '<div><label for="e-'+x.id+'">Effort ressenti sur 10</label><input id="e-'+x.id+'" name="eff" type="number" inputmode="numeric" min="1" max="10" value="'+esc(L&&L.eff||'')+'"></div>'+
+   '</div>'+
    '<div><label for="g-'+x.id+'">Genou</label><select id="g-'+x.id+'" name="gen">'+
      ['Rien','Un peu sensible','Gênant','Douloureux'].map(function(o){
        return '<option'+((L&&L.gen)===o?' selected':'')+'>'+o+'</option>'}).join('')+
-   '</select></div></div>'+
+   '</select></div>'+
    '<div><label for="s-'+x.id+'">Sensations</label><textarea id="s-'+x.id+'" name="sens">'+esc(L&&L.sens||'')+'</textarea></div>'+
    '<div class="acts"><button class="btn-main" type="submit">Enregistrer</button>'+
    '<button type="button" data-act="cancel">Annuler</button></div></form>';
  }else{
   h+='<div class="acts">'+
    '<button data-act="open" data-id="'+x.id+'" class="'+(done?'':'btn-main')+'">'+(done?'Modifier':'Noter la séance')+'</button>'+
+   '<button data-act="move" data-id="'+x.id+'">Changer la date</button>'+
    (done?'<button data-act="share" data-id="'+x.id+'">Envoyer sur WhatsApp</button>':'')+
    '</div>';
   if(done&&S.share===x.id){
@@ -231,41 +326,38 @@ function card(w,x,opts){
 }
 
 function sum(id){
- var f=all().filter(function(o){return o.x.id===id})[0]; if(!f)return '';
- var L=logs[id]||{};
- var l=[f.x.day+' — '+f.x.type];
+ var f=all().filter(function(o){return o.x.id===id})[0];if(!f)return '';
+ var x=f.x,L=db.logs[id]||{},D=DIFF[x.type];
+ var l=[fmt(dateOf(x))+' — '+x.type];
+ if(db.moved[id])l.push('(déplacée, prévue '+fmt(x.d)+')');
  if(L.dur)l.push('Durée : '+L.dur+' min');
  if(L.km)l.push('Distance : '+L.km+' km');
- if(L.eff)l.push('Effort : '+L.eff+'/10');
+ if(L.fc)l.push('FC moyenne : '+L.fc+' bpm');
+ if(L.eff)l.push('Effort : '+L.eff+'/10'+(D?' (attendu '+D.n+')':''));
  if(L.gen)l.push('Genou : '+L.gen);
  if(L.sens)l.push('Sensations : '+L.sens);
  return l.join('\n');
 }
 
 function knee(){
- var bad=all().filter(function(o){var L=logs[o.x.id];return L&&(L.gen==='Gênant'||L.gen==='Douloureux')});
+ var bad=all().filter(function(o){var L=db.logs[o.x.id];return L&&(L.gen==='Gênant'||L.gen==='Douloureux')});
  if(bad.length<2)return '';
  return '<div class="alert">Le genou a été signalé gênant ou douloureux sur '+bad.length+' séances. '+
   "Lève le pied sur la prochaine séance de qualité, remplace-la par du footing facile, et parles-en si ça continue.</div>";
 }
 
 function viewJour(){
- var t=today(), L=all();
- var next=L.filter(function(o){return o.x.d>=t&&!logs[o.x.id]})[0]||L.filter(function(o){return !logs[o.x.id]})[0];
+ var t=today(),L=all();
+ var next=L.filter(function(o){return dateOf(o.x)>=t&&!db.logs[o.x.id]})[0]||
+          L.filter(function(o){return !db.logs[o.x.id]})[0];
  var h=knee();
- if(!next){
-  h+='<h2>Programme terminé</h2><p class="lead">Toutes les séances sont notées. Bonne course.</p>';
-  return h;
- }
- var n=days(t,next.x.d);
+ if(!next)return h+'<h2>Programme terminé</h2><p class="lead">Toutes les séances sont notées. Bonne course.</p>';
+ var n=days(t,dateOf(next.x));
  h+='<h2>'+(n===0?"La séance du jour":n===1?"Demain":n<0?"Séance en retard":"Prochaine séance")+'</h2>';
  h+='<p class="lead">Semaine '+next.w.n+' — '+esc(next.w.label)+'</p>';
  h+=card(next.w,next.x);
  var rest=L.filter(function(o){return o.w.n===next.w.n&&o.x.id!==next.x.id});
- if(rest.length){
-  h+='<h2>Le reste de la semaine</h2>';
-  rest.forEach(function(o){h+=card(o.w,o.x)});
- }
+ if(rest.length){h+='<h2>Le reste de la semaine</h2>';rest.forEach(function(o){h+=card(o.w,o.x)})}
  return h;
 }
 
@@ -274,8 +366,8 @@ function viewProg(){
  WEEKS.forEach(function(w){
   h+='<div class="weekhead"><span class="n">Semaine '+w.n+'</span>'+
    (w.pic?'<span class="pic">pic</span>':'')+
-   '<span class="v">'+esc(w.label)+'  ·  '+esc(w.vol)+'</span></div>';
-  w.s.forEach(function(x){h+=card(w,x)});
+   '<span class="v">'+esc(w.label)+'<br>'+esc(w.vol)+'</span></div>';
+  w.s.slice().sort(function(a,b){return dateOf(a)<dateOf(b)?-1:1}).forEach(function(x){h+=card(w,x)});
  });
  return h;
 }
@@ -283,15 +375,14 @@ function viewProg(){
 function viewRenfo(){
  var h='<h2>La séance de renfo</h2>'+
   '<p class="lead">30 minutes, sans courir, les trois premiers jeudis. Ensuite 10 minutes après le footing du mardi. '+
-  "C'est ce qui protège le tendon rotulien : tes douleurs au semi viennent de là, pas de la distance.</p>"+
+  "C'est ce qui protège le tendon rotulien : les douleurs du semi viennent de là, pas de la distance.</p>"+
   '<div class="card">';
  EXOS.forEach(function(e,i){
   h+='<div class="ex"><span class="num">'+(i+1)+'</span><div class="t"><h3>'+esc(e.t)+'</h3>'+
-   '<div class="s">'+esc(e.s)+'</div><div class="s" style="margin-top:3px">'+esc(e.w)+'</div></div></div>';
+   '<div class="s">'+esc(e.s)+'</div><div class="s" style="margin-top:4px">'+esc(e.w)+'</div></div></div>';
  });
- h+='</div><p class="lead">Entre chaque exercice, 1 minute de récupération. Si une douleur apparaît pendant un exercice, '+
-  'tu passes au suivant.</p>';
- return h;
+ return h+'</div><p class="lead">1 minute de récupération entre chaque exercice. Si une douleur apparaît '+
+  "pendant un exercice, passe au suivant.</p>";
 }
 
 function viewRep(){
@@ -300,36 +391,49 @@ function viewRep(){
   "<dt>Seuil</dt><dd>5'55 à 6'05 par km</dd>"+
   "<dt>Allure course</dt><dd>5'50 à 6'00 par km sur le plat</dd>"+
   '</dl></div>'+
+  "<h2>L'échelle d'effort</h2><div class=\"card\">"+
+  "<p>Chaque séance affiche la difficulté qu'elle est censée avoir. Note ton effort ressenti sur 10 "+
+  "après la séance et compare : c'est comme ça que tu sais si tu as souffert pour de bonnes raisons.</p>"+
+  '<dl class="rep">'+
+  "<dt>3 à 4</dt><dd>conversation facile</dd>"+
+  "<dt>5 à 6</dt><dd>phrases courtes, confortable</dd>"+
+  "<dt>7 à 8</dt><dd>quelques mots seulement, dur</dd>"+
+  "<dt>9 à 10</dt><dd>impossible de parler</dd>"+
+  '</dl>'+
+  "<p style='margin:12px 0 0'>Un écart de 3 points ou plus avec l'attendu, l'appli te le signale.</p></div>"+
   '<h2>Le jour J</h2><div class="card">'+
   "<p>Avec 250 m de dénivelé, vise <strong>1h05 à 1h10</strong>. Sur du plat tu vaux une heure, le dénivelé coûte 6 à 8 minutes.</p>"+
-  "<p>Départ contrôlé : tu te laisses dépasser sur le premier kilomètre, tu rattrapes ensuite.</p>"+
-  "<p style='margin:0'>Dans les montées, régularité plutôt que vitesse. Marcher un passage très raide ne te fait pas perdre de temps.</p>"+
+  "<p>Départ contrôlé : laisse-toi dépasser sur le premier kilomètre, tu rattrapes ensuite.</p>"+
+  "<p style='margin:0'>Dans les montées, régularité plutôt que vitesse. Marcher un passage très raide ne fait pas perdre de temps.</p>"+
   '</div>'+
   '<h2>Le genou</h2><div class="card">'+
-  "<p>Ce sont les <strong>descentes</strong> qui mettent le tendon rotulien en tension, pas les montées. Petits pas rapides, "+
-  "le pied qui se pose à plat sous toi, pas de freinage sur le talon.</p>"+
+  "<p>Ce sont les <strong>descentes</strong> qui mettent le tendon rotulien en tension, pas les montées. "+
+  "Petits pas rapides, le pied qui se pose à plat sous toi, pas de freinage sur le talon.</p>"+
   "<p style='margin:0'>Si ça tire pendant une séance, tu arrêtes. Une séance perdue ne change rien au 23 janvier, "+
   "trois semaines d'arrêt oui.</p></div>"+
-  '<h2>Si tu rates une séance</h2><div class="card"><p style="margin:0">Tu ne la rattrapes pas. '+
-  'Tu reprends le programme là où il en est. Une semaine à deux séances reste une bonne semaine.</p></div>';
+  '<h2>Si tu rates une séance</h2><div class="card"><p style="margin:0">Soit tu la décales avec le bouton '+
+  '« Changer la date », soit tu la laisses tomber et tu reprends le programme là où il en est. '+
+  'Une semaine à deux séances reste une bonne semaine.</p></div>';
 }
 
 function render(){
  head();
- var h = S.tab==='jour'?viewJour():S.tab==='prog'?viewProg():S.tab==='renfo'?viewRenfo():viewRep();
- document.getElementById('app').innerHTML=h;
+ document.getElementById('app').innerHTML =
+   S.tab==='jour'?viewJour():S.tab==='prog'?viewProg():S.tab==='renfo'?viewRenfo():viewRep();
  var b=document.querySelectorAll('.tabs button');
  for(var i=0;i<b.length;i++)b[i].setAttribute('aria-current',String(b[i].dataset.tab===S.tab));
 }
 
 document.addEventListener('click',function(e){
  var t=e.target.closest('[data-tab]');
- if(t){S.tab=t.dataset.tab;S.open=null;S.share=null;render();window.scrollTo(0,0);return}
+ if(t){S.tab=t.dataset.tab;S.open=null;S.share=null;S.move=null;render();window.scrollTo(0,0);return}
  var a=e.target.closest('[data-act]');
  if(!a)return;
  var act=a.dataset.act,id=a.dataset.id;
- if(act==='open'){S.open=id;S.share=null;render()}
- else if(act==='cancel'){S.open=null;render()}
+ if(act==='open'){S.open=id;S.share=null;S.move=null;render()}
+ else if(act==='move'){S.move=id;S.open=null;S.share=null;render()}
+ else if(act==='unmove'){delete db.moved[id];save();S.move=null;render()}
+ else if(act==='cancel'){S.open=null;S.move=null;render()}
  else if(act==='share'){S.share=S.share===id?null:id;render()}
  else if(act==='copy'){
   var tx=sum(id);
@@ -339,12 +443,22 @@ document.addEventListener('click',function(e){
 });
 
 document.addEventListener('submit',function(e){
- var f=e.target.closest('[data-form]'); if(!f)return;
- e.preventDefault();
- var id=f.dataset.form,d=new FormData(f);
- logs[id]={dur:d.get('dur'),km:d.get('km'),eff:d.get('eff'),gen:d.get('gen'),sens:d.get('sens'),at:today()};
- save(); S.open=null; S.share=id; render();
+ var f=e.target.closest('[data-form]'),m=e.target.closest('[data-move]');
+ if(f){
+  e.preventDefault();
+  var id=f.dataset.form,d=new FormData(f);
+  db.logs[id]={dur:d.get('dur'),km:d.get('km'),fc:d.get('fc'),eff:d.get('eff'),
+   gen:d.get('gen'),sens:d.get('sens'),at:today()};
+  save();S.open=null;S.share=id;render();
+ }else if(m){
+  e.preventDefault();
+  var mid=m.dataset.move,nd=new FormData(m).get('nd');
+  if(nd)db.moved[mid]=nd;
+  save();S.move=null;render();
+ }
 });
 
 render();
 </script>
+</body>
+</html>
