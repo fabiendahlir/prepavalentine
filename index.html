@@ -104,6 +104,18 @@ textarea{min-height:76px;resize:vertical}
 .fb{background:var(--sunken);border:1px solid var(--line);border-radius:11px;padding:13px;font-size:.95rem;
   white-space:pre-wrap;margin-top:13px;font-variant-numeric:tabular-nums}
 
+.shot{margin-top:13px;position:relative}
+.shot img{display:block;width:100%;max-width:100%;border-radius:12px;border:1px solid var(--line)}
+.shot .rm{position:absolute;top:9px;right:9px;min-height:0;padding:7px 11px;font-size:.85rem;
+  background:rgba(12,16,13,.72);color:#fff;border-color:rgba(255,255,255,.28);backdrop-filter:blur(6px)}
+.pick{display:block;border:1.5px dashed var(--line);border-radius:11px;padding:14px;text-align:center;
+  color:var(--muted);font-size:.95rem;cursor:pointer}
+.pick:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.pick input{display:none}
+.thumb{margin-top:12px}
+.thumb img{display:block;width:100%;border-radius:12px;border:1px solid var(--line)}
+.warn{font-size:.9rem;color:var(--warn);margin-top:9px}
+
 nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:12;background:var(--surface);border-top:1px solid var(--line);
   padding-bottom:env(safe-area-inset-bottom,0px);
   padding-left:max(0px,env(safe-area-inset-left,0px));padding-right:max(0px,env(safe-area-inset-right,0px))}
@@ -233,14 +245,43 @@ var EXOS=[
 var JOURS=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
 var MOIS=['janv.','févr.','mars','avril','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
 
-var S={tab:'jour',open:null,share:null,move:null};
+var PKEY=KEY+'-photos';
+var S={tab:'jour',open:null,share:null,move:null,draftPhoto:null,draftForm:null,photoErr:null};
 var db={logs:{},moved:{}};
+var photos={};
 try{
  var raw=JSON.parse(localStorage.getItem(KEY)||'{}');
  if(raw&&(raw.logs||raw.moved)){db.logs=raw.logs||{};db.moved=raw.moved||{}}
  else if(raw&&typeof raw==='object'){db.logs=raw}
 }catch(e){}
+try{photos=JSON.parse(localStorage.getItem(PKEY)||'{}')||{}}catch(e){photos={}}
+/* Les séances et les photos sont stockées séparément : si une photo ne passe pas
+   faute de place, les séances déjà notées ne risquent rien. */
 function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}}
+function savePhotos(){
+ try{localStorage.setItem(PKEY,JSON.stringify(photos));return true}
+ catch(e){return false}
+}
+
+/* Réduit la photo avant stockage : au-delà, la mémoire du navigateur sature vite. */
+function shrink(file,cb){
+ var fr=new FileReader();
+ fr.onload=function(){
+  var img=new Image();
+  img.onload=function(){
+   var max=1200,w=img.width,h=img.height;
+   if(w>h&&w>max){h=Math.round(h*max/w);w=max}
+   else if(h>=w&&h>max){w=Math.round(w*max/h);h=max}
+   var c=document.createElement('canvas');c.width=w;c.height=h;
+   c.getContext('2d').drawImage(img,0,0,w,h);
+   try{cb(c.toDataURL('image/jpeg',0.72))}catch(err){cb(null)}
+  };
+  img.onerror=function(){cb(null)};
+  img.src=fr.result;
+ };
+ fr.onerror=function(){cb(null)};
+ fr.readAsDataURL(file);
+}
 
 function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){
  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -285,6 +326,8 @@ function card(w,x){
 
  if(x.course)return h+'</div>';
  if(done)h+=verdict(x);
+ if(done&&photos[x.id]&&S.open!==x.id)
+  h+='<div class="thumb"><img src="'+photos[x.id]+'" alt="Photo de la sortie"></div>';
 
  if(S.move===x.id){
   h+='<form data-move="'+x.id+'"><div><label for="m-'+x.id+'">Nouvelle date</label>'+
@@ -294,19 +337,21 @@ function card(w,x){
    (mv?'<button type="button" data-act="unmove" data-id="'+x.id+'">Remettre au jour prévu</button>':'')+
    '<button type="button" data-act="cancel">Annuler</button></div></form>';
  }else if(S.open===x.id){
+  var V=function(k){ return (S.draftForm&&S.draftForm[k]!=null) ? S.draftForm[k] : (L&&L[k])||'' };
   h+='<form data-form="'+x.id+'">'+
    '<div class="grid2">'+
-   '<div><label for="d-'+x.id+'">Durée (min)</label><input id="d-'+x.id+'" name="dur" type="number" inputmode="numeric" value="'+esc(L&&L.dur||'')+'"></div>'+
-   '<div><label for="k-'+x.id+'">Distance (km)</label><input id="k-'+x.id+'" name="km" type="text" inputmode="decimal" value="'+esc(L&&L.km||'')+'"></div>'+
+   '<div><label for="d-'+x.id+'">Durée (min)</label><input id="d-'+x.id+'" name="dur" type="number" inputmode="numeric" value="'+esc(V('dur'))+'"></div>'+
+   '<div><label for="k-'+x.id+'">Distance (km)</label><input id="k-'+x.id+'" name="km" type="text" inputmode="decimal" value="'+esc(V('km'))+'"></div>'+
    '</div><div class="grid2">'+
-   '<div><label for="c-'+x.id+'">FC moyenne</label><input id="c-'+x.id+'" name="fc" type="number" inputmode="numeric" value="'+esc(L&&L.fc||'')+'"></div>'+
-   '<div><label for="e-'+x.id+'">Effort ressenti sur 10</label><input id="e-'+x.id+'" name="eff" type="number" inputmode="numeric" min="1" max="10" value="'+esc(L&&L.eff||'')+'"></div>'+
+   '<div><label for="c-'+x.id+'">FC moyenne</label><input id="c-'+x.id+'" name="fc" type="number" inputmode="numeric" value="'+esc(V('fc'))+'"></div>'+
+   '<div><label for="e-'+x.id+'">Effort ressenti sur 10</label><input id="e-'+x.id+'" name="eff" type="number" inputmode="numeric" min="1" max="10" value="'+esc(V('eff'))+'"></div>'+
    '</div>'+
    '<div><label for="g-'+x.id+'">Genou</label><select id="g-'+x.id+'" name="gen">'+
      ['Rien','Un peu sensible','Gênant','Douloureux'].map(function(o){
-       return '<option'+((L&&L.gen)===o?' selected':'')+'>'+o+'</option>'}).join('')+
+       return '<option'+(V('gen')===o?' selected':'')+'>'+o+'</option>'}).join('')+
    '</select></div>'+
-   '<div><label for="s-'+x.id+'">Sensations</label><textarea id="s-'+x.id+'" name="sens">'+esc(L&&L.sens||'')+'</textarea></div>'+
+   '<div><label for="s-'+x.id+'">Sensations</label><textarea id="s-'+x.id+'" name="sens">'+esc(V('sens'))+'</textarea></div>'+
+   photoField(x.id)+
    '<div class="acts"><button class="btn-main" type="submit">Enregistrer</button>'+
    '<button type="button" data-act="cancel">Annuler</button></div></form>';
  }else{
@@ -320,8 +365,24 @@ function card(w,x){
    h+='<div class="fb">'+esc(tx)+'</div><div class="acts">'+
     '<a class="btn btn-main" href="https://wa.me/?text='+encodeURIComponent(tx)+'" target="_blank" rel="noopener">Ouvrir WhatsApp</a>'+
     '<button data-act="copy" data-id="'+x.id+'">Copier</button></div>';
+   if(photos[x.id])h+='<div class="hint" style="margin-top:9px">La photo ne part pas avec le message : '+
+    'ajoute-la depuis ta galerie dans WhatsApp si tu veux la montrer.</div>';
   }
  }
+ return h+'</div>';
+}
+
+function photoField(id){
+ var cur = S.draftPhoto!==null ? S.draftPhoto : (photos[id]||null);
+ var h='<div><label>Photo de la sortie</label>';
+ if(cur){
+  h+='<div class="shot"><img src="'+cur+'" alt="Photo de la sortie">'+
+     '<button type="button" class="rm" data-act="rmphoto">Retirer</button></div>';
+ }else{
+  h+='<label class="pick">Choisir une photo'+
+     '<input type="file" accept="image/*" data-photo="'+id+'"></label>';
+ }
+ if(S.photoErr)h+='<div class="warn">'+esc(S.photoErr)+'</div>';
  return h+'</div>';
 }
 
@@ -430,16 +491,34 @@ document.addEventListener('click',function(e){
  var a=e.target.closest('[data-act]');
  if(!a)return;
  var act=a.dataset.act,id=a.dataset.id;
- if(act==='open'){S.open=id;S.share=null;S.move=null;render()}
+ if(act==='open'){S.open=id;S.share=null;S.move=null;S.draftPhoto=null;S.draftForm=null;S.photoErr=null;render()}
  else if(act==='move'){S.move=id;S.open=null;S.share=null;render()}
  else if(act==='unmove'){delete db.moved[id];save();S.move=null;render()}
- else if(act==='cancel'){S.open=null;S.move=null;render()}
+ else if(act==='rmphoto'){grabForm();S.draftPhoto='';S.photoErr=null;render()}
+ else if(act==='cancel'){S.open=null;S.move=null;S.draftPhoto=null;S.draftForm=null;S.photoErr=null;render()}
  else if(act==='share'){S.share=S.share===id?null:id;render()}
  else if(act==='copy'){
   var tx=sum(id);
   try{navigator.clipboard.writeText(tx).then(function(){a.textContent='Copié'},function(){a.textContent='Sélectionne le texte'})}
   catch(err){a.textContent='Sélectionne le texte'}
  }
+});
+
+/* Garde ce qui est déjà tapé quand on ajoute ou retire une photo. */
+function grabForm(){
+ var f=document.querySelector('[data-form]');if(!f)return;
+ var d=new FormData(f);S.draftForm={};
+ ['dur','km','fc','eff','gen','sens'].forEach(function(k){S.draftForm[k]=d.get(k)||''});
+}
+
+document.addEventListener('change',function(e){
+ var inp=e.target.closest('[data-photo]');if(!inp)return;
+ var file=inp.files&&inp.files[0];if(!file)return;
+ grabForm();S.photoErr=null;
+ shrink(file,function(url){
+  if(!url){S.photoErr="Cette image n'a pas pu être lue. Essaie une autre photo.";render();return}
+  S.draftPhoto=url;render();
+ });
 });
 
 document.addEventListener('submit',function(e){
@@ -449,7 +528,22 @@ document.addEventListener('submit',function(e){
   var id=f.dataset.form,d=new FormData(f);
   db.logs[id]={dur:d.get('dur'),km:d.get('km'),fc:d.get('fc'),eff:d.get('eff'),
    gen:d.get('gen'),sens:d.get('sens'),at:today()};
-  save();S.open=null;S.share=id;render();
+  save();
+  var warn=null;
+  if(S.draftPhoto!==null){
+   var before=photos[id];
+   if(S.draftPhoto==='')delete photos[id];else photos[id]=S.draftPhoto;
+   if(!savePhotos()){
+    if(before)photos[id]=before;else delete photos[id];
+    savePhotos();
+    warn="La séance est enregistrée, mais la photo n'a pas pu être gardée : la mémoire du téléphone est pleine. Retire une photo d'une ancienne séance pour faire de la place.";
+   }
+  }
+  S.draftPhoto=null;S.draftForm=null;S.photoErr=null;
+  S.open=null;S.share=id;render();
+  if(warn){var a=document.getElementById('app');
+   a.insertAdjacentHTML('afterbegin','<div class="alert">'+esc(warn)+'</div>');
+   window.scrollTo(0,0)}
  }else if(m){
   e.preventDefault();
   var mid=m.dataset.move,nd=new FormData(m).get('nd');
